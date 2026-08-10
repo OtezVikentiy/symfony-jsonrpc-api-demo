@@ -1,0 +1,126 @@
+openapi: 3.1.1
+info:
+    title: 'Tasks JSON-RPC API (demo), v2'
+    description: 'Paginated listing added in v2'
+    termsOfService: 'https://github.com/OtezVikentiy/symfony-jsonrpc-api-demo'
+    version: '2'
+    contact:
+        name: 'Leonid Groshev'
+        url: 'https://github.com/OtezVikentiy'
+        email: otezvikentiy@gmail.com
+    license:
+        name: MIT
+        url: 'https://opensource.org/licenses/MIT'
+servers:
+    -
+        url: 'http://localhost:8000/api/v2'
+        description: 'Local demo server'
+    -
+        url: /api/v2
+        description: ''
+tags:
+    -
+        name: tasks
+paths:
+    /list_tasks:
+        post:
+            summary: 'List tasks with pagination and optional status filter'
+            description: ''
+            requestBody:
+                description: ''
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/listTasksMainRequest'
+            responses:
+                200:
+                    description: ''
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/listTasksResponse'
+            tags:
+                - tasks
+components:
+    schemas:
+        listTasksRequest:
+            type: object
+            properties:
+                page:
+                    type: integer
+                perPage:
+                    type: integer
+                status:
+                    type: string
+        listTasksMainRequest:
+            type: object
+            properties:
+                jsonrpc:
+                    type: string
+                    example: '2.0'
+                    default: '2.0'
+                method:
+                    type: string
+                    example: listTasks
+                    default: listTasks
+                params:
+                    $ref: '#/components/schemas/listTasksRequest'
+            required:
+                - jsonrpc
+                - method
+                - params
+        listTasksResponse:
+            type: object
+            properties:
+                jsonrpc:
+                    type: string
+                    example: '2.0'
+                    default: '2.0'
+                tasks:
+                    type: array
+                success:
+                    type: boolean
+                total:
+                    type: integer
+                page:
+                    type: integer
+                perPage:
+                    type: integer
+            required:
+                - jsonrpc
+                - success
+                - total
+                - page
+                - perPage
+        JsonRpcError:
+            type: object
+            properties:
+                code:
+                    type: integer
+                message:
+                    type: string
+            required:
+                - code
+                - message
+        JsonRpcErrorResponse:
+            type: object
+            properties:
+                jsonrpc:
+                    type: string
+                    example: '2.0'
+                    default: '2.0'
+                error:
+                    $ref: '#/components/schemas/JsonRpcError'
+                id:
+                    type: integer
+            required:
+                - jsonrpc
+                - error
+    securitySchemes:
+        ApiKeyAuth:
+            type: apiKey
+            in: header
+            name: X-AUTH-TOKEN
+security:
+    -
+        ApiKeyAuth: {  }

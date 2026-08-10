@@ -1,0 +1,50 @@
+ov_json_rpc_api:
+    access_control_allow_origin_list:
+        - 'http://localhost:8000'
+        - 'http://127.0.0.1:8000'
+    strict_notifications: true
+    max_payload_bytes: 262144   # 256 KiB is plenty for a task tracker
+    max_batch_size: 5
+    logging:
+        enabled: true
+        masking:
+            # NOTE: key_patterns REPLACES the 29 built-in patterns, it does not
+            # extend them. This demo list is intentionally short; in production
+            # copy the defaults from the bundle's Configuration class first.
+            key_patterns:
+                - '~password~i'
+                - '~token~i'
+                - '~secret~i'
+                - '~authorization~i'
+                - '~email~i'
+    swagger:
+        api_v1:
+            api_version: '1'
+            base_path: 'http://localhost:8000'
+            base_path_description: 'Local demo server'
+            auth_token_name: 'X-AUTH-TOKEN'
+            info:
+                title: 'Tasks JSON-RPC API (demo), v1'
+                description: 'Demo task tracker built with otezvikentiy/json-rpc-api'
+                terms_of_service_url: 'https://github.com/OtezVikentiy/symfony-jsonrpc-api-demo'
+                contact:
+                    name: 'Leonid Groshev'
+                    url: 'https://github.com/OtezVikentiy'
+                    email: 'otezvikentiy@gmail.com'
+                license: 'MIT'
+                licenseUrl: 'https://opensource.org/licenses/MIT'
+        api_v2:
+            api_version: '2'
+            base_path: 'http://localhost:8000'
+            base_path_description: 'Local demo server'
+            auth_token_name: 'X-AUTH-TOKEN'
+            info:
+                title: 'Tasks JSON-RPC API (demo), v2'
+                description: 'Paginated listing added in v2'
+                terms_of_service_url: 'https://github.com/OtezVikentiy/symfony-jsonrpc-api-demo'
+                contact:
+                    name: 'Leonid Groshev'
+                    url: 'https://github.com/OtezVikentiy'
+                    email: 'otezvikentiy@gmail.com'
+                license: 'MIT'
+                licenseUrl: 'https://opensource.org/licenses/MIT'

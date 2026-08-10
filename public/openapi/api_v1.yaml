@@ -1,0 +1,402 @@
+openapi: 3.1.1
+info:
+    title: 'Tasks JSON-RPC API (demo), v1'
+    description: 'Demo task tracker built with otezvikentiy/json-rpc-api'
+    termsOfService: 'https://github.com/OtezVikentiy/symfony-jsonrpc-api-demo'
+    version: '1'
+    contact:
+        name: 'Leonid Groshev'
+        url: 'https://github.com/OtezVikentiy'
+        email: otezvikentiy@gmail.com
+    license:
+        name: MIT
+        url: 'https://opensource.org/licenses/MIT'
+servers:
+    -
+        url: 'http://localhost:8000/api/v1'
+        description: 'Local demo server'
+    -
+        url: /api/v1
+        description: ''
+tags:
+    -
+        name: tasks
+paths:
+    /create_task:
+        post:
+            summary: 'Create a task'
+            description: 'Creates a task in the todo status. assigneeEmail is optional.'
+            requestBody:
+                description: ''
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/createTaskMainRequest'
+            responses:
+                200:
+                    description: ''
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/createTaskResponse'
+            tags:
+                - tasks
+    /delete_task:
+        post:
+            summary: 'Delete a task by id'
+            description: ''
+            requestBody:
+                description: ''
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/deleteTaskMainRequest'
+            responses:
+                200:
+                    description: ''
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/deleteTaskResponse'
+            tags:
+                - tasks
+    /get_task:
+        post:
+            summary: 'Get a task by id'
+            description: ''
+            requestBody:
+                description: ''
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/getTaskMainRequest'
+            responses:
+                200:
+                    description: ''
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/getTaskResponse'
+            tags:
+                - tasks
+    /list_tasks:
+        post:
+            summary: 'List tasks, optionally filtered by status'
+            description: ''
+            requestBody:
+                description: ''
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/listTasksMainRequest'
+            responses:
+                200:
+                    description: ''
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/listTasksResponse'
+            tags:
+                - tasks
+    /update_task:
+        post:
+            summary: 'Update task fields; only provided fields change'
+            description: ''
+            requestBody:
+                description: ''
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/updateTaskMainRequest'
+            responses:
+                200:
+                    description: ''
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/updateTaskResponse'
+            tags:
+                - tasks
+components:
+    schemas:
+        createTaskRequest:
+            type: object
+            properties:
+                title:
+                    type: string
+                assigneeEmail:
+                    type: string
+            required:
+                - title
+        createTaskMainRequest:
+            type: object
+            properties:
+                jsonrpc:
+                    type: string
+                    example: '2.0'
+                    default: '2.0'
+                method:
+                    type: string
+                    example: createTask
+                    default: createTask
+                params:
+                    $ref: '#/components/schemas/createTaskRequest'
+            required:
+                - jsonrpc
+                - method
+                - params
+        createTaskResponse:
+            type: object
+            properties:
+                jsonrpc:
+                    type: string
+                    example: '2.0'
+                    default: '2.0'
+                success:
+                    type: boolean
+                id:
+                    type: integer
+                title:
+                    type: string
+                status:
+                    type: string
+                assigneeEmail:
+                    type: string
+            required:
+                - jsonrpc
+                - success
+                - id
+                - title
+                - status
+                - assigneeEmail
+        deleteTaskRequest:
+            type: object
+            properties:
+                id:
+                    type: integer
+            required:
+                - id
+        deleteTaskMainRequest:
+            type: object
+            properties:
+                jsonrpc:
+                    type: string
+                    example: '2.0'
+                    default: '2.0'
+                method:
+                    type: string
+                    example: deleteTask
+                    default: deleteTask
+                params:
+                    $ref: '#/components/schemas/deleteTaskRequest'
+                id:
+                    type: integer
+                    example: '0'
+                    default: '0'
+            required:
+                - jsonrpc
+                - method
+                - params
+                - id
+        deleteTaskResponse:
+            type: object
+            properties:
+                jsonrpc:
+                    type: string
+                    example: '2.0'
+                    default: '2.0'
+                success:
+                    type: boolean
+                id:
+                    type: integer
+                    example: '0'
+                    default: '0'
+            required:
+                - jsonrpc
+                - success
+                - id
+        getTaskRequest:
+            type: object
+            properties:
+                id:
+                    type: integer
+            required:
+                - id
+        getTaskMainRequest:
+            type: object
+            properties:
+                jsonrpc:
+                    type: string
+                    example: '2.0'
+                    default: '2.0'
+                method:
+                    type: string
+                    example: getTask
+                    default: getTask
+                params:
+                    $ref: '#/components/schemas/getTaskRequest'
+                id:
+                    type: integer
+                    example: '0'
+                    default: '0'
+            required:
+                - jsonrpc
+                - method
+                - params
+                - id
+        getTaskResponse:
+            type: object
+            properties:
+                jsonrpc:
+                    type: string
+                    example: '2.0'
+                    default: '2.0'
+                success:
+                    type: boolean
+                id:
+                    type: integer
+                    example: '0'
+                    default: '0'
+                title:
+                    type: string
+                status:
+                    type: string
+                assigneeEmail:
+                    type: string
+            required:
+                - jsonrpc
+                - success
+                - id
+                - title
+                - status
+                - assigneeEmail
+                - id
+        listTasksRequest:
+            type: object
+            properties:
+                status:
+                    type: string
+        listTasksMainRequest:
+            type: object
+            properties:
+                jsonrpc:
+                    type: string
+                    example: '2.0'
+                    default: '2.0'
+                method:
+                    type: string
+                    example: listTasks
+                    default: listTasks
+                params:
+                    $ref: '#/components/schemas/listTasksRequest'
+            required:
+                - jsonrpc
+                - method
+                - params
+        listTasksResponse:
+            type: object
+            properties:
+                jsonrpc:
+                    type: string
+                    example: '2.0'
+                    default: '2.0'
+                tasks:
+                    type: array
+                success:
+                    type: boolean
+            required:
+                - jsonrpc
+        updateTaskRequest:
+            type: object
+            properties:
+                id:
+                    type: integer
+                title:
+                    type: string
+                status:
+                    type: string
+                assigneeEmail:
+                    type: string
+            required:
+                - id
+        updateTaskMainRequest:
+            type: object
+            properties:
+                jsonrpc:
+                    type: string
+                    example: '2.0'
+                    default: '2.0'
+                method:
+                    type: string
+                    example: updateTask
+                    default: updateTask
+                params:
+                    $ref: '#/components/schemas/updateTaskRequest'
+                id:
+                    type: integer
+                    example: '0'
+                    default: '0'
+            required:
+                - jsonrpc
+                - method
+                - params
+                - id
+        updateTaskResponse:
+            type: object
+            properties:
+                jsonrpc:
+                    type: string
+                    example: '2.0'
+                    default: '2.0'
+                success:
+                    type: boolean
+                id:
+                    type: integer
+                    example: '0'
+                    default: '0'
+                title:
+                    type: string
+                status:
+                    type: string
+                assigneeEmail:
+                    type: string
+            required:
+                - jsonrpc
+                - success
+                - id
+                - title
+                - status
+                - assigneeEmail
+                - id
+        JsonRpcError:
+            type: object
+            properties:
+                code:
+                    type: integer
+                message:
+                    type: string
+            required:
+                - code
+                - message
+        JsonRpcErrorResponse:
+            type: object
+            properties:
+                jsonrpc:
+                    type: string
+                    example: '2.0'
+                    default: '2.0'
+                error:
+                    $ref: '#/components/schemas/JsonRpcError'
+                id:
+                    type: integer
+            required:
+                - jsonrpc
+                - error
+    securitySchemes:
+        ApiKeyAuth:
+            type: apiKey
+            in: header
+            name: X-AUTH-TOKEN
+security:
+    -
+        ApiKeyAuth: {  }
