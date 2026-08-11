@@ -14,6 +14,20 @@ Storage is a plain JSON file (`var/data/tasks.json`) on purpose: the demo is
 about the API layer, not about persistence. Swapping in Doctrine changes only
 `src/Task/TaskStorage.php`.
 
+## Read the write-up
+
+[Build a JSON-RPC 2.0 API in Symfony in 15 Minutes](https://dev.to/otezvikentiy/build-a-json-rpc-20-api-in-symfony-in-15-minutes-from-composer-require-to-openapi-5bpk)
+walks through this exact demo end-to-end. It's worth reading alongside the code for the
+reasoning behind two things that aren't obvious from the DTOs alone:
+
+- why required params go through the constructor and optional ones through setters
+  (`src/RPC/V1/CreateTask/CreateTaskRequest.php`) — it's what buys strict,
+  type-hint-derived validation instead of silent coercion
+- how `JRPCException` (`src/RPC/V1/GetTaskMethod.php`) keeps error handling consistent:
+  domain errors like "task not found" become proper JSON-RPC error objects, while
+  anything unexpected is sanitized to a generic `-32603 Internal error` for the client,
+  with the real stack trace going only to logs
+
 ## Requirements
 
 PHP 8.4, Composer. No database, no external services.
