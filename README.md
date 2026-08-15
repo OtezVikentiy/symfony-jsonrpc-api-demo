@@ -70,6 +70,34 @@ curl -s -X POST http://localhost:8000/api/v1 \
 # -> {"jsonrpc":"2.0","error":{"code":-32602,"message":"Invalid params. ..."},"id":4}
 ```
 
+Attach a file — `multipart/form-data`:
+
+```bash
+curl -s -X POST http://localhost:8000/api/v1 \
+  -F 'jsonrpc={"jsonrpc":"2.0","method":"attachToTask","params":{"taskId":1,"caption":"cover page"},"id":5}' \
+  -F 'file=@./README.md;type=text/plain'
+# -> {"jsonrpc":"2.0","result":{"success":true,"taskId":1,"originalName":"README.md","storedAs":"task-1-a1b2c3d4.md","size":4218,"caption":"cover page"},"id":5}
+```
+
+The `jsonrpc` field carries the whole request object, scalar params included; every other part is a
+file, and the part name is the parameter name. The response is an ordinary JSON-RPC envelope — only
+the request differs.
+
+Any other method still refuses multipart, even though it is switched on for the application:
+
+```bash
+curl -s -X POST http://localhost:8000/api/v1 \
+  -F 'jsonrpc={"jsonrpc":"2.0","method":"getTask","params":{"id":1},"id":6}' \
+  -F 'file=@./README.md'
+# -> {"jsonrpc":"2.0","error":{"code":-32600,"message":"Invalid Request. Additional info: Method does not accept multipart/form-data."},"id":6}
+```
+
+> **Pre-release.** File uploads are not in a released version of the bundle yet — they are
+> [PR #9](https://github.com/OtezVikentiy/symfony-jsonrpc-api-bundle/pull/9). Until that lands,
+> `composer.json` here carries a `repositories` entry pointing at the branch, and requires
+> `dev-feature/multipart-form-data`. Both come out once the feature is released; nothing else in this
+> demo depends on the branch.
+
 ## What to look at
 
 | Scenario | Where |
@@ -79,7 +107,9 @@ curl -s -X POST http://localhost:8000/api/v1 \
 | Domain errors as JSON-RPC errors (`JRPCException`) | `src/RPC/V1/GetTaskMethod.php` |
 | Lists of objects in a response (adder pattern) | `src/RPC/V1/ListTasks/ListTasksResponse.php` |
 | API versioning via namespace (`RPC\V2` → `/api/v2`) | `src/RPC/V2/ListTasksMethod.php` |
-| Payload/batch limits, CORS, log masking config | `config/packages/ov_json_rpc_api.yaml` |
+| A file parameter (`UploadedFile`) over multipart | `src/RPC/V1/AttachToTaskMethod.php`, `src/RPC/V1/AttachToTask/` |
+| Per-method file rules (size, MIME) via the validator | `src/RPC/V1/AttachToTaskMethod.php` |
+| Payload/batch limits, multipart, CORS, log masking config | `config/packages/ov_json_rpc_api.yaml` |
 | Generated OpenAPI specs | `public/openapi/` |
 | Functional tests through the real endpoint | `tests/RPC/`, `tests/BatchTest.php` |
 

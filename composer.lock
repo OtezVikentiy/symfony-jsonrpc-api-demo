@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2061d5b550d4be32f4372871d875407f",
+    "content-hash": "36b069993ba1d8e605839cd6b094d700",
     "packages": [
         {
             "name": "monolog/monolog",
@@ -111,16 +111,16 @@
         },
         {
             "name": "otezvikentiy/json-rpc-api",
-            "version": "5.1-stable",
+            "version": "dev-feature/multipart-form-data",
             "source": {
                 "type": "git",
-                "url": "https://github.com/OtezVikentiy/symfony-jsonrpc-api-bundle.git",
-                "reference": "f45cfd3903d2c1dfb8e59b90df547948263f50f4"
+                "url": "https://github.com/tacman/symfony-jsonrpc-api-bundle.git",
+                "reference": "887f74628e0972c5699b0a9f860b9a51150cc411"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/OtezVikentiy/symfony-jsonrpc-api-bundle/zipball/f45cfd3903d2c1dfb8e59b90df547948263f50f4",
-                "reference": "f45cfd3903d2c1dfb8e59b90df547948263f50f4",
+                "url": "https://api.github.com/repos/tacman/symfony-jsonrpc-api-bundle/zipball/887f74628e0972c5699b0a9f860b9a51150cc411",
+                "reference": "887f74628e0972c5699b0a9f860b9a51150cc411",
                 "shasum": ""
             },
             "require": {
@@ -152,7 +152,35 @@
                     "OV\\JsonRPCAPIBundle\\": "src/"
                 }
             },
-            "notification-url": "https://packagist.org/downloads/",
+            "autoload-dev": {
+                "psr-4": {
+                    "OV\\JsonRPCAPIBundle\\Tests\\": "tests/",
+                    "OV\\JsonRPCAPIBundle\\RPC\\": "tests/Fixtures/RPC/"
+                }
+            },
+            "scripts": {
+                "test": [
+                    "phpunit --no-coverage"
+                ],
+                "lint": [
+                    "find src tests -name '*.php' -print0 | xargs -0 -n1 php -l"
+                ],
+                "stan": [
+                    "phpstan analyse --no-progress"
+                ],
+                "cs": [
+                    "php-cs-fixer fix --dry-run --diff"
+                ],
+                "infection": [
+                    "infection --threads=max"
+                ],
+                "ci": [
+                    "@lint",
+                    "@stan",
+                    "@cs",
+                    "@test"
+                ]
+            },
             "license": [
                 "MIT"
             ],
@@ -177,12 +205,12 @@
                 "symfony-bundle"
             ],
             "support": {
-                "docs": "https://github.com/OtezVikentiy/symfony-jsonrpc-api-bundle/tree/master/docs",
                 "issues": "https://github.com/OtezVikentiy/symfony-jsonrpc-api-bundle/issues",
-                "security": "https://github.com/OtezVikentiy/symfony-jsonrpc-api-bundle/security/policy",
-                "source": "https://github.com/OtezVikentiy/symfony-jsonrpc-api-bundle"
+                "source": "https://github.com/OtezVikentiy/symfony-jsonrpc-api-bundle",
+                "docs": "https://github.com/OtezVikentiy/symfony-jsonrpc-api-bundle/tree/master/docs",
+                "security": "https://github.com/OtezVikentiy/symfony-jsonrpc-api-bundle/security/policy"
             },
-            "time": "2026-08-10T15:53:25+00:00"
+            "time": "2026-08-15T15:31:09+00:00"
         },
         {
             "name": "psr/cache",
@@ -1923,6 +1951,95 @@
             "time": "2026-08-07T18:00:13+00:00"
         },
         {
+            "name": "symfony/mime",
+            "version": "v7.4.16",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/mime.git",
+                "reference": "20094b76a7106dbe978d31cd3bd7aa1ed248d0e5"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/symfony/mime/zipball/20094b76a7106dbe978d31cd3bd7aa1ed248d0e5",
+                "reference": "20094b76a7106dbe978d31cd3bd7aa1ed248d0e5",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.2",
+                "symfony/deprecation-contracts": "^2.5|^3",
+                "symfony/polyfill-intl-idn": "^1.10",
+                "symfony/polyfill-mbstring": "^1.0"
+            },
+            "conflict": {
+                "egulias/email-validator": "~3.0.0",
+                "phpdocumentor/reflection-docblock": "<5.2|>=7",
+                "phpdocumentor/type-resolver": "<1.5.1",
+                "symfony/mailer": "<6.4",
+                "symfony/serializer": "<6.4.3|>7.0,<7.0.3"
+            },
+            "require-dev": {
+                "egulias/email-validator": "^2.1.10|^3.1|^4",
+                "league/html-to-markdown": "^5.0",
+                "phpdocumentor/reflection-docblock": "^5.2|^6.0",
+                "symfony/dependency-injection": "^6.4|^7.0|^8.0",
+                "symfony/process": "^6.4|^7.0|^8.0",
+                "symfony/property-access": "^6.4|^7.0|^8.0",
+                "symfony/property-info": "^6.4|^7.0|^8.0",
+                "symfony/serializer": "^6.4.3|^7.0.3|^8.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Symfony\\Component\\Mime\\": ""
+                },
+                "exclude-from-classmap": [
+                    "/Tests/"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Fabien Potencier",
+                    "email": "fabien@symfony.com"
+                },
+                {
+                    "name": "Symfony Community",
+                    "homepage": "https://symfony.com/contributors"
+                }
+            ],
+            "description": "Allows manipulating MIME messages",
+            "homepage": "https://symfony.com",
+            "keywords": [
+                "mime",
+                "mime-type"
+            ],
+            "support": {
+                "source": "https://github.com/symfony/mime/tree/v7.4.16"
+            },
+            "funding": [
+                {
+                    "url": "https://symfony.com/sponsor",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://github.com/fabpot",
+                    "type": "github"
+                },
+                {
+                    "url": "https://github.com/nicolas-grekas",
+                    "type": "github"
+                },
+                {
+                    "url": "https://tidelift.com/funding/github/packagist/symfony/symfony",
+                    "type": "tidelift"
+                }
+            ],
+            "time": "2026-08-07T14:56:57+00:00"
+        },
+        {
             "name": "symfony/monolog-bridge",
             "version": "v7.4.15",
             "source": {
@@ -2241,6 +2358,93 @@
                 }
             ],
             "time": "2026-07-28T08:25:59+00:00"
+        },
+        {
+            "name": "symfony/polyfill-intl-idn",
+            "version": "v1.38.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/polyfill-intl-idn.git",
+                "reference": "dc21118016c039a66235cf93d96b435ffb282412"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/symfony/polyfill-intl-idn/zipball/dc21118016c039a66235cf93d96b435ffb282412",
+                "reference": "dc21118016c039a66235cf93d96b435ffb282412",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=7.2",
+                "symfony/polyfill-intl-normalizer": "^1.10"
+            },
+            "suggest": {
+                "ext-intl": "For best performance"
+            },
+            "type": "library",
+            "extra": {
+                "thanks": {
+                    "url": "https://github.com/symfony/polyfill",
+                    "name": "symfony/polyfill"
+                }
+            },
+            "autoload": {
+                "files": [
+                    "bootstrap.php"
+                ],
+                "psr-4": {
+                    "Symfony\\Polyfill\\Intl\\Idn\\": ""
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Laurent Bassin",
+                    "email": "laurent@bassin.info"
+                },
+                {
+                    "name": "Trevor Rowbotham",
+                    "email": "trevor.rowbotham@pm.me"
+                },
+                {
+                    "name": "Symfony Community",
+                    "homepage": "https://symfony.com/contributors"
+                }
+            ],
+            "description": "Symfony polyfill for intl's idn_to_ascii and idn_to_utf8 functions",
+            "homepage": "https://symfony.com",
+            "keywords": [
+                "compatibility",
+                "idn",
+                "intl",
+                "polyfill",
+                "portable",
+                "shim"
+            ],
+            "support": {
+                "source": "https://github.com/symfony/polyfill-intl-idn/tree/v1.38.1"
+            },
+            "funding": [
+                {
+                    "url": "https://symfony.com/sponsor",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://github.com/fabpot",
+                    "type": "github"
+                },
+                {
+                    "url": "https://github.com/nicolas-grekas",
+                    "type": "github"
+                },
+                {
+                    "url": "https://tidelift.com/funding/github/packagist/symfony/symfony",
+                    "type": "tidelift"
+                }
+            ],
+            "time": "2026-05-25T15:22:23+00:00"
         },
         {
             "name": "symfony/polyfill-intl-normalizer",
@@ -6361,8 +6565,10 @@
         }
     ],
     "aliases": [],
-    "minimum-stability": "stable",
-    "stability-flags": {},
+    "minimum-stability": "dev",
+    "stability-flags": {
+        "otezvikentiy/json-rpc-api": 20
+    },
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {

@@ -22,6 +22,34 @@ tags:
     -
         name: tasks
 paths:
+    /attach_to_task:
+        post:
+            summary: 'Attach a file to a task'
+            description: 'Sent as multipart/form-data: the "jsonrpc" field carries the request object, the "file" part carries the bytes.'
+            requestBody:
+                description: ''
+                content:
+                    multipart/form-data:
+                        schema:
+                            type: object
+                            properties:
+                                jsonrpc:
+                                    type: string
+                                    description: 'The JSON-RPC request object, serialized as a string. Same shape as attachToTaskMainRequest: scalar parameters travel inside it, only files are sent as separate parts.'
+                                file:
+                                    type: string
+                                    format: binary
+                            required:
+                                - jsonrpc
+            responses:
+                200:
+                    description: ''
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/attachToTaskResponse'
+            tags:
+                - tasks
     /create_task:
         post:
             summary: 'Create a task'
@@ -119,6 +147,59 @@ paths:
                 - tasks
 components:
     schemas:
+        attachToTaskRequest:
+            type: object
+            properties:
+                taskId:
+                    type: integer
+                caption:
+                    type: string
+            required:
+                - taskId
+        attachToTaskMainRequest:
+            type: object
+            properties:
+                jsonrpc:
+                    type: string
+                    example: '2.0'
+                    default: '2.0'
+                method:
+                    type: string
+                    example: attachToTask
+                    default: attachToTask
+                params:
+                    $ref: '#/components/schemas/attachToTaskRequest'
+            required:
+                - jsonrpc
+                - method
+                - params
+        attachToTaskResponse:
+            type: object
+            properties:
+                jsonrpc:
+                    type: string
+                    example: '2.0'
+                    default: '2.0'
+                success:
+                    type: boolean
+                taskId:
+                    type: integer
+                originalName:
+                    type: string
+                storedAs:
+                    type: string
+                size:
+                    type: integer
+                caption:
+                    type: string
+            required:
+                - jsonrpc
+                - success
+                - taskId
+                - originalName
+                - storedAs
+                - size
+                - caption
         createTaskRequest:
             type: object
             properties:

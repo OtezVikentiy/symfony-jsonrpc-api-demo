@@ -1,19 +1,21 @@
 {
     "type": "project",
     "license": "MIT",
-    "minimum-stability": "stable",
+    "minimum-stability": "dev",
     "prefer-stable": true,
     "require": {
         "php": ">=8.4",
         "ext-ctype": "*",
         "ext-iconv": "*",
-        "otezvikentiy/json-rpc-api": "^5.1",
+        "otezvikentiy/json-rpc-api": "dev-feature/multipart-form-data",
         "symfony/console": "7.4.*",
         "symfony/dotenv": "7.4.*",
         "symfony/flex": "^2",
         "symfony/framework-bundle": "7.4.*",
+        "symfony/mime": "7.4.*",
         "symfony/monolog-bundle": "^4.0",
         "symfony/runtime": "7.4.*",
+        "symfony/validator": "7.4.*",
         "symfony/yaml": "7.4.*"
     },
     "config": {
@@ -70,5 +72,12 @@
         "phpunit/phpunit": "^13.3",
         "symfony/browser-kit": "7.4.*",
         "symfony/css-selector": "7.4.*"
-    }
+    },
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/tacman/symfony-jsonrpc-api-bundle",
+            "//": "TEMPORARY - remove once multipart support is released; the require below then becomes an ordinary version constraint."
+        }
+    ]
 }

@@ -25,6 +25,10 @@ services:
         arguments:
             $storageFile: '%kernel.project_dir%/var/data/tasks.json'
 
+    App\RPC\V1\AttachToTaskMethod:
+        arguments:
+            $attachmentDir: '%kernel.project_dir%/var/data/attachments'
+
 when@test:
     services:
         App\Task\TaskStorage:
