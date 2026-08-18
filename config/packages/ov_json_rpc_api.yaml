@@ -5,6 +5,12 @@ ov_json_rpc_api:
     strict_notifications: true
     max_payload_bytes: 262144   # 256 KiB is plenty for a task tracker
     max_batch_size: 5
+    multipart:
+        # Off by default in the bundle. attachToTask is the only method here that
+        # also declares acceptsMultipart, so it is the only one this opens.
+        enabled: true
+        max_file_bytes: '2Mi'
+        max_files: 1
     logging:
         enabled: true
         masking:
